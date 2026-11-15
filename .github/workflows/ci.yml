@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      - name: Build the userscript
+        run: npm run build
+
+      - name: Syntax check
+        run: node --check release/Arena-Ultimate.user.js
+
+      - name: Test (9 suites, 224 assertions)
+        run: npm test
+
+      - name: Verify the shipped artefact
+        run: npm run verify
+
+      - name: Upload the built userscript
+        if: matrix.node == 20
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arena-Ultimate.user.js
+          path: release/Arena-Ultimate.user.js
