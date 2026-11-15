@@ -45,7 +45,7 @@ arena.ai یک کادر گفتگوی خوب دارد و بس: نه جمع‌کر�
 **۲. اسکریپت را نصب کن** — یکی از دو راه:
 
 - **از همین مخزن (با آپدیت خودکار):** این آدرس را باز کن
-  `https://raw.githubusercontent.com/__OWNER__/__REPO__/main/release/Arena-Ultimate.user.js`
+  `https://raw.githubusercontent.com/DeZ4p/arena-ultimate/main/release/Arena-Ultimate.user.js`
   → تامپرمونکی نصب را پیشنهاد می‌دهد → **Install**.
 - **از Releases:** به [Releases](../../releases) برو → `Arena-Ultimate.user.js` را دانلود کن → داخل مرورگر بکش.
 
@@ -152,8 +152,8 @@ CI روی هر push اجرا می‌شود — [`.github/workflows/ci.yml`](.git
 ## 🏗 ساخت از سورس
 
 ```bash
-git clone https://github.com/__OWNER__/__REPO__.git
-cd __REPO__
+git clone https://github.com/DeZ4p/arena-ultimate.git
+cd arena-ultimate
 npm install
 npm run build        # → release/Arena-Ultimate.user.js
 ```

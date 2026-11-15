@@ -45,7 +45,7 @@ arena.ai gives you a great chat box and nothing else: no code folding, no copy b
 **2. Install the script** — pick one:
 
 - **From this repo (auto-updating):** open
-  `https://raw.githubusercontent.com/__OWNER__/__REPO__/main/release/Arena-Ultimate.user.js`
+  `https://raw.githubusercontent.com/DeZ4p/arena-ultimate/main/release/Arena-Ultimate.user.js`
   → Tampermonkey asks to install → **Install**.
 - **From a release:** go to [Releases](../../releases) → download `Arena-Ultimate.user.js` → drag it into the browser.
 
@@ -152,8 +152,8 @@ CI runs on every push — see [`.github/workflows/ci.yml`](.github/workflows/ci.
 ## 🏗 Build from source
 
 ```bash
-git clone https://github.com/__OWNER__/__REPO__.git
-cd __REPO__
+git clone https://github.com/DeZ4p/arena-ultimate.git
+cd arena-ultimate
 npm install
 npm run build        # → release/Arena-Ultimate.user.js
 ```

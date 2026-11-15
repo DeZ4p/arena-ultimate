@@ -5,9 +5,9 @@
   "private": false,
   "license": "MIT",
   "keywords": ["userscript", "tampermonkey", "arena", "lmarena", "persian", "farsi", "chatgpt-ui", "code-folding"],
-  "repository": { "type": "git", "url": "https://github.com/__OWNER__/__REPO__.git" },
-  "bugs": { "url": "https://github.com/__OWNER__/__REPO__/issues" },
-  "homepage": "https://github.com/__OWNER__/__REPO__#readme",
+  "repository": { "type": "git", "url": "https://github.com/DeZ4p/arena-ultimate.git" },
+  "bugs": { "url": "https://github.com/DeZ4p/arena-ultimate/issues" },
+  "homepage": "https://github.com/DeZ4p/arena-ultimate#readme",
   "scripts": {
     "build": "bash build.sh",
     "test": "node test/run-all.js",
