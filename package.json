@@ -1,0 +1,25 @@
+{
+  "name": "arena-ultimate",
+  "version": "1.4.2",
+  "description": "One draggable Tampermonkey toolbar that turns arena.ai into a professional workspace: code folding, smart copy, auto-scroll, Persian typography, exports, bookmarks, stats, diff, voice and more.",
+  "private": false,
+  "license": "MIT",
+  "keywords": ["userscript", "tampermonkey", "arena", "lmarena", "persian", "farsi", "chatgpt-ui", "code-folding"],
+  "repository": { "type": "git", "url": "https://github.com/__OWNER__/__REPO__.git" },
+  "bugs": { "url": "https://github.com/__OWNER__/__REPO__/issues" },
+  "homepage": "https://github.com/__OWNER__/__REPO__#readme",
+  "scripts": {
+    "build": "bash build.sh",
+    "test": "node test/run-all.js",
+    "test:core": "node test/smoke.js && node test/boot-edge.js && node test/pro.js",
+    "test:safety": "node test/safety.js && node test/docstart.js && node test/freeze.js",
+    "test:features": "node test/features.js && node test/budget.js",
+    "verify": "node test/verify-shipped.js && node test/final.js",
+    "demo": "node scripts/build-demo.js",
+    "set-remote": "node scripts/set-remote.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  },
+  "engines": { "node": ">=18" }
+}

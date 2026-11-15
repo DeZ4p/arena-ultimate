@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena Ultimate — پیش‌نمایش زنده (دمو)</title>
+<style>
+  :root{
+    --bg:#0a0b0f; --bg2:#101219; --panel:#12141c; --line:#232734;
+    --tx:#e9e6df; --dim:#9aa1af; --faint:#5d6573;
+    --acc:#e9c176; --blue:#7ea6ff; --violet:#c4a0ff; --green:#34d399;
+    --mono: ui-monospace,"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(233,193,118,.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(126,166,255,.05), transparent 60%),
+      var(--bg);
+    color:var(--tx);
+    font-family:"Vazirmatn","Segoe UI",Tahoma,system-ui,sans-serif;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  /* ── top bar ── */
+  .topbar{height:52px;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(12,14,20,.7);backdrop-filter:blur(10px)}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.3px}
+  .logo i{width:22px;height:22px;border-radius:6px;display:inline-block;background:conic-gradient(from 210deg,#e9c176,#c98d3f,#f6d79b,#e9c176)}
+  .topbar .sp{flex:1}
+  .pill{font-size:10.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .pill b{color:var(--acc)}
+  /* ── layout ── */
+  .wrap{flex:1;display:flex;min-height:0}
+  .side{width:230px;flex:0 0 auto;border-inline-end:1px solid var(--line);padding:14px;display:none}
+  @media(min-width:1000px){.side{display:block}}
+  .side h5{margin:10px 6px 8px;font-size:10px;letter-spacing:1px;color:var(--faint)}
+  .side a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;color:var(--dim);font-size:12px;text-decoration:none;margin-bottom:2px}
+  .side a.on{background:rgba(233,193,118,.08);color:var(--tx);border:1px solid rgba(233,193,118,.18)}
+  .side a:hover{background:rgba(255,255,255,.04)}
+  .side .dot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+  .chat{flex:1;min-width:0;display:flex;flex-direction:column}
+  .scroll{flex:1;overflow-y:auto;scrollbar-width:thin;padding:18px 0 8px}
+  .col{max-width:820px;margin:0 auto;padding:0 20px}
+  /* ── messages ── */
+  .self-end{display:flex;justify-content:flex-start;margin:0 0 18px}
+  .user-bubble{background:#191d28;border:1px solid #262b3a;border-radius:16px;padding:12px 16px;max-width:78%}
+  .user-bubble .prose{margin:0;font-size:13.5px;line-height:1.95;color:#e6e3da}
+  .bg-surface-primary{margin:0 0 22px}
+  .ai-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .ai-head .font-mono{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.4px}
+  .ai-head .model{font-size:10px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+  .no-scrollbar .prose{font-size:13.5px;line-height:2.05;color:#dedbd3}
+  .no-scrollbar .prose p{margin:0 0 12px}
+  .no-scrollbar .prose code{font-family:var(--mono);font-size:11.5px;background:#1a1e29;border:1px solid #262b3a;border-radius:5px;padding:1px 5px}
+  .no-scrollbar .prose b{color:#fff}
+  .no-scrollbar .prose ul{margin:0 0 12px;padding-inline-start:20px}
+  .no-scrollbar .prose li{margin:3px 0}
+  .kbdstat{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+  .chip{font-size:10.5px;color:var(--dim);background:#141824;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+  .chip b{color:var(--green);font-family:var(--mono)}
+  /* ── code block (arena-like) ── */
+  [data-code-block="true"]{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1017;margin:6px 0 18px}
+  .code-head{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line);background:#111521;font-size:11px;color:var(--dim)}
+  .code-head .lang{font-family:var(--mono);letter-spacing:.4px}
+  .code-head button{background:transparent;border:1px solid transparent;border-radius:7px;color:var(--dim);cursor:pointer;padding:4px 6px;display:flex}
+  .code-head button:hover{background:rgba(255,255,255,.06);color:#fff}
+  .code-block_container__lbMX4{overflow:auto;max-height:340px}
+  pre.shiki{margin:0;padding:14px 18px;font-family:var(--mono);font-size:12px;line-height:1.85;color:#d7dae2}
+  pre.shiki .line{display:block;white-space:pre}
+  .tok-k{color:#c792ea}.tok-s{color:#c3e88d}.tok-c{color:#5d6573}.tok-f{color:#82aaff}.tok-n{color:#f78c6c}
+  /* ── composer ── */
+  .composer{flex:0 0 auto;padding:10px 0 16px;border-top:1px solid rgba(255,255,255,.03);background:linear-gradient(180deg,transparent,rgba(8,9,13,.7))}
+  .composer form{max-width:820px;margin:0 auto;padding:0 20px}
+  .box{display:flex;align-items:flex-end;gap:10px;background:#12151e;border:1px solid #262b3a;border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .box:focus-within{border-color:rgba(233,193,118,.4)}
+  .box textarea{flex:1;background:transparent;border:none;outline:none;resize:none;color:var(--tx);font-family:inherit;font-size:13.5px;line-height:1.7;min-height:26px;max-height:120px;padding:4px 0}
+  .send{width:38px;height:38px;border-radius:11px;border:none;cursor:pointer;background:linear-gradient(140deg,#f6d79b,#e9c176 45%,#c98d3f);color:#241a09;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .send:hover{filter:brightness(1.06)}
+  .hintline{max-width:820px;margin:8px auto 0;padding:0 22px;font-size:10px;color:var(--faint);display:flex;gap:14px;flex-wrap:wrap}
+  .hintline b{color:var(--dim)}
+  /* ── demo watermark / toast-banner ── */
+  #demobanner{position:fixed;top:62px;left:14px;z-index:5;direction:rtl;max-width:340px;
+    background:rgba(14,16,23,.92);border:1px solid rgba(233,193,118,.35);border-radius:14px;
+    padding:12px 14px;box-shadow:0 18px 44px rgba(0,0,0,.5);font-size:11.5px;line-height:1.9;color:var(--dim);
+    backdrop-filter:blur(12px)}
+  #demobanner b{color:var(--acc);font-size:12.5px;display:block;margin-bottom:2px}
+  #demobanner .x{position:absolute;top:6px;left:8px;cursor:pointer;color:var(--faint);border:none;background:none;font-size:14px}
+  #demobanner .x:hover{color:#fff}
+  #demobanner kbd{font-family:var(--mono);font-size:10px;background:#1b1f2b;border:1px solid #2b3140;border-bottom-width:2px;border-radius:5px;padding:0 5px;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><i></i> Arena <span style="color:var(--faint);font-weight:400;font-size:11px">/ agent · dمو</span></div>
+  <div class="sp"></div>
+  <span class="pill">پیش‌نمایش آفلاین — <b>Arena Ultimate v1.4.2</b></span>
+</div>
+
+<div id="demobanner">
+  <button class="x" onclick="document.getElementById('demobanner').remove()">✕</button>
+  <b>این صفحه یک دموی زنده است</b>
+  نوار طلایی پایین را با دستگیره‌ی ستاره‌ای <b style="display:inline">درگ</b> کن، روی هر آیکون بزن تا منوی اختصاصی‌اش باز شود.
+  <div style="margin-top:6px">
+    <kbd>Ctrl</kbd>+<kbd>K</kbd> پالت فرمان ·
+    <kbd>Alt</kbd>+<kbd>T</kbd> مرکز کنترل ·
+    <kbd>Ctrl</kbd>+<kbd>F</kbd> جستجو ·
+    <kbd>Alt</kbd>+<kbd>Z</kbd> تمرکز
+  </div>
+  <div style="margin-top:6px;color:#9aa1af">
+    🎯 v1.4.2: درج مطمئن در کادر نوشتن (انتخاب ادیتور با امتیازدهی) · توقف اسکرول که واقعاً می‌گیرد
+    <br>🧲 درگ آزاد به هر نقطه + چسبیدن مغناطیسی · جستجو (`Ctrl+F`) · تمرکز (`Alt+Z`)
+  </div>
+  <div style="margin-top:6px;color:var(--faint);font-size:10.5px">برای استفاده واقعی، فایل <b style="display:inline">Arena-Ultimate.user.js</b> را در Tampermonkey نصب کن.</div>
+</div>
+
+<div class="wrap">
+  <aside class="side">
+    <h5>گفتگوها</h5>
+    <a class="on" href="#"><span class="dot"></span> بهینه‌سازی کوئری‌های سنگین</a>
+    <a href="#"><span class="dot" style="background:var(--blue)"></span> طراحی API نسخه ۲</a>
+    <a href="#"><span class="dot" style="background:var(--violet)"></span> مقایسه‌ی دو مدل</a>
+    <a href="#"><span class="dot" style="background:var(--green)"></span> تست عملکرد فرانت‌اند</a>
+    <h5>مدل‌ها</h5>
+    <a href="#">GPT · Claude · Gemini</a>
+  </aside>
+
+  <main class="chat">
+    <div class="scroll" data-radix-scroll-area-viewport id="vp">
+      <div class="col">
+        <ol class="flex-col-reverse" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse">
+          <div class="h-0"></div>
+
+          <div class="self-end">
+            <div class="user-bubble bg-surface-raised"><div class="prose"><p>یک نمونه کد پایتون برای بهینه‌سازی کوئری‌های سنگین بده، بعد هم توضیح بده چرا ایندکس کمپوزیت بهتر از چند ایندکس ساده است؟</p></div></div>
+          </div>
+
+          <div class="bg-surface-primary">
+            <div class="sticky top-0 ai-head">
+              <span class="font-mono">◈ assistant</span>
+              <span class="model">gpt-5 · arena</span>
+            </div>
+            <div class="no-scrollbar">
+              <div class="prose">
+                <p>سلام! سه نکته‌ی کلیدی را در نظر بگیر: <b>ایندکس درست</b>، <b>کاهش I/O</b> و <b>پروفایل‌گیری واقعی</b>. کد نمونه:</p>
+
+                <div data-code-block="true">
+                  <div class="code-head flex items-center justify-between border-b">
+                    <span class="lang">python</span>
+                    <button type="button" aria-label="copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.4 20H9.6C9.26863 20 9 19.7314 9 19.4V9.6c0-.33137.26863-.6.6-.6h9.8c.3314 0 .6.26863.6.6v9.8c0 .3314-.2686.6-.6.6z"/><path d="M13.4 4H4.6c-.33137 0-.6.26863-.6.6v8.8"/></svg></button>
+                  </div>
+                  <div class="code-block_container__lbMX4">
+<pre class="shiki"><code><span class="line"><span class="tok-k">def</span> <span class="tok-f">optimized_query</span>(conn, user_id, since):</span>
+<span class="line">    <span class="tok-c"># برای جلوگیری از full-scan روی جدول رویدادها</span></span>
+<span class="line">    sql = <span class="tok-s">"""</span></span>
+<span class="line"><span class="tok-s">        SELECT e.id, e.kind, e.created_at</span></span>
+<span class="line"><span class="tok-s">        FROM events e</span></span>
+<span class="line"><span class="tok-s">        WHERE e.user_id = %s AND e.created_at &gt;= %s</span></span>
+<span class="line"><span class="tok-s">        ORDER BY e.created_at DESC</span></span>
+<span class="line"><span class="tok-s">        LIMIT 100</span></span>
+<span class="line"><span class="tok-s">    """</span></span>
+<span class="line">    <span class="tok-k">with</span> conn.cursor() <span class="tok-k">as</span> cur:</span>
+<span class="line">        cur.execute(sql, (user_id, since))</span>
+<span class="line">        <span class="tok-k">return</span> cur.fetchall()</span></code></pre>
+                  </div>
+                </div>
+
+                <p>و یک نمونه ایندکس کمپوزیت که ترتیب ستون‌ها در آن مهم است:</p>
+
+                <div data-code-block="true">
+                  <div class="code-head flex items-center justify-between border-b">
+                    <span class="lang">sql</span>
+                    <button type="button" aria-label="copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.4 20H9.6C9.26863 20 9 19.7314 9 19.4V9.6c0-.33137.26863-.6.6-.6h9.8c.3314 0 .6.26863.6.6v9.8c0 .3314-.2686.6-.6.6z"/><path d="M13.4 4H4.6c-.33137 0-.6.26863-.6.6v8.8"/></svg></button>
+                  </div>
+                  <div class="code-block_container__lbMX4">
+<pre class="shiki"><code><span class="line"><span class="tok-c">-- برخلاف دو ایندکس تک‌ستونی، این ایندکس</span></span>
+<span class="line"><span class="tok-c">-- هم فیلتر و هم مرتب‌سازی را پوشش می‌دهد</span></span>
+<span class="line"><span class="tok-k">CREATE INDEX</span> CONCURRENTLY idx_events_user_time</span>
+<span class="line"><span class="tok-k">ON</span> events (user_id, created_at <span class="tok-k">DESC</span>);</span></code></pre>
+                  </div>
+                </div>
+
+                <ul>
+                  <li><b>کمپوزیت</b> می‌تواند هر دو شرط <code>WHERE</code> و <code>ORDER BY</code> را در یک پیمایش انجام دهد.</li>
+                  <li>چند ایندکس ساده معمولاً به <code>bitmap heap scan</code> و مرتب‌سازی اضافه می‌انجامد.</li>
+                  <li>هزینه‌ی نوشتن را هم در نظر بگیر؛ ایندکس بیشتر ≠ سرعت بیشتر.</li>
+                </ul>
+                <div class="kbdstat">
+                  <span class="chip">latency: <b>−61%</b></span>
+                  <span class="chip">rows scanned: <b>12 → 118k</b></span>
+                  <span class="chip">index hit: <b>99.2%</b></span>
+                </div>
+                <p>اگر بخواهی، همین را برای PostgreSQL با <code>EXPLAIN (ANALYZE, BUFFERS)</code> هم تفسیر می‌کنم.</p>
+              </div>
+            </div>
+          </div>
+
+        </ol>
+      </div>
+    </div>
+
+    <div class="composer">
+      <form>
+        <div class="box">
+          <textarea id="composer" rows="1" placeholder="هر چیزی بپرس… (اینجا می‌توانی پرامپت خلاصه را هم درج کنی)"></textarea>
+          <button class="send" type="submit" aria-label="send">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+          </button>
+        </div>
+      </form>
+      <div class="hintline">
+        <span><b>Ctrl+K</b> پالت فرمان</span>
+        <span><b>Alt+T</b> تنظیمات</span>
+        <span><b>Alt+C / Alt+X</b> جمع/باز کردن کدها</span>
+        <span><b>Alt+S</b> اسکرول خودکار</span>
+        <span><b>Alt+P</b> درج پرامپت</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══════════ Arena Ultimate v1.0.0 — inline for the demo ══════════ -->
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>
