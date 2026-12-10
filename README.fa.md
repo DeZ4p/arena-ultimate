@@ -47,7 +47,7 @@ arena.ai یک کادر گفتگوی خوب دارد و بس: نه جمع‌کر�
 - **از همین مخزن (با آپدیت خودکار):** این آدرس را باز کن
   `https://raw.githubusercontent.com/DeZ4p/arena-ultimate/main/release/Arena-Ultimate.user.js`
   → تامپرمونکی نصب را پیشنهاد می‌دهد → **Install**.
-- **از Releases:** به [Releases](../../releases) برو → `Arena-Ultimate.user.js` را دانلود کن → داخل مرورگر بکش.
+- **از Releases:** به [Releases](https://github.com/DeZ4p/arena-ultimate/releases) برو → `Arena-Ultimate.user.js` را دانلود کن → داخل مرورگر بکش.
 
 **۳. [arena.ai](https://arena.ai) را باز کن و صفحه را رفرش کن.** اول یک نشان طلایی **AU** گوشهٔ پایین‑چپ ظاهر می‌شود، بعد نوار ابزار پایین وسط جا می‌گیرد.
 

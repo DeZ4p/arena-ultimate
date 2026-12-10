@@ -7,3 +7,22 @@ tmp/
 scratch/
 .idea/
 .vscode/
+
+# OS junk
+desktop.ini
+
+# Build output
+bin/
+obj/
+publish*/
+.vs/
+__pycache__/
+*.user
+*.suo
+*.pdb
+*.cache
+
+# Local / temp
+*.bak
+*.tmp
+.env

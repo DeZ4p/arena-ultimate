@@ -47,7 +47,7 @@ arena.ai gives you a great chat box and nothing else: no code folding, no copy b
 - **From this repo (auto-updating):** open
   `https://raw.githubusercontent.com/DeZ4p/arena-ultimate/main/release/Arena-Ultimate.user.js`
   → Tampermonkey asks to install → **Install**.
-- **From a release:** go to [Releases](../../releases) → download `Arena-Ultimate.user.js` → drag it into the browser.
+- **From a release:** go to [Releases](https://github.com/DeZ4p/arena-ultimate/releases) → download `Arena-Ultimate.user.js` → drag it into the browser.
 
 **3. Open [arena.ai](https://arena.ai) and refresh.** A gold **AU** badge appears in the bottom-left corner, then the toolbar docks at the bottom centre.
 
